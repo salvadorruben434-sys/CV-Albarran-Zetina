@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Salvador Albarrán | Portfolio</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins',sans-serif;
+      scroll-behavior:smooth;
+    }
+
+    body{
+      background:#020617;
+      color:white;
+      overflow-x:hidden;
+    }
+
+    body::before{
+      content:'';
+      position:fixed;
+      width:500px;
+      height:500px;
+      background:#0ea5e955;
+      filter:blur(150px);
+      top:-100px;
+      left:-100px;
+      z-index:-1;
+    }
+
+    body::after{
+      content:'';
+      position:fixed;
+      width:400px;
+      height:400px;
+      background:#8b5cf655;
+      filter:blur(150px);
+      bottom:-100px;
+      right:-100px;
+      z-index:-1;
+    }
+
+    nav{
+      width:100%;
+      padding:25px 10%;
+      position:fixed;
+      top:0;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      backdrop-filter:blur(15px);
+      background:#02061788;
+      z-index:1000;
+      border-bottom:1px solid rgba(255,255,255,0.08);
+    }
+
+    nav h2{
+      color:#38bdf8;
+      font-size:28px;
+    }
+
+    nav ul{
+      display:flex;
+      list-style:none;
+      gap:25px;
+    }
+
+    nav a{
+      text-decoration:none;
+      color:white;
+      transition:0.3s;
+      font-weight:500;
+    }
+
+    nav a:hover{
+      color:#38bdf8;
+    }
+
+    .hero{
+      min-height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+      padding:120px 10%;
+    }
+
+    .hero-content{
+      max-width:900px;
+    }
+
+    .hero h1{
+      font-size:90px;
+      line-height:1;
+      margin-bottom:20px;
+      background:linear-gradient(to right,#38bdf8,#8b5cf6);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+    }
+
+    .hero h3{
+      font-size:30px;
+      color:#cbd5e1;
+      margin-bottom:25px;
+      font-weight:400;
+    }
+
+    .hero p{
+      color:#94a3b8;
+      font-size:18px;
+      line-height:1.8;
+      margin-bottom:40px;
+    }
+
+    .buttons{
+      display:flex;
+      justify-content:center;
+      gap:20px;
+      flex-wrap:wrap;
+    }
+
+    .btn{
+      padding:14px 30px;
+      border-radius:14px;
+      text-decoration:none;
+      font-weight:600;
+      transition:0.3s;
+    }
+
+    .primary{
+      background:linear-gradient(to right,#38bdf8,#8b5cf6);
+      color:white;
+      box-shadow:0 0 25px #38bdf855;
+    }
+
+    .primary:hover{
+      transform:translateY(-5px);
+    }
+
+    .secondary{
+      border:1px solid rgba(255,255,255,0.2);
+      color:white;
+      backdrop-filter:blur(10px);
+    }
+
+    .secondary:hover{
+      background:white;
+      color:black;
+    }
+
+    section{
+      padding:100px 10%;
+    }
+
+    .title{
+      text-align:center;
+      margin-bottom:60px;
+    }
+
+    .title h2{
+      font-size:50px;
+      margin-bottom:10px;
+      color:#38bdf8;
+    }
+
+    .title p{
+      color:#94a3b8;
+    }
+
+    .cards{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:25px;
+    }
+
+    .card{
+      background:rgba(15,23,42,0.8);
+      border:1px solid rgba(255,255,255,0.08);
+      border-radius:24px;
+      padding:35px;
+      transition:0.4s;
+      backdrop-filter:blur(10px);
+    }
+
+    .card:hover{
+      transform:translateY(-10px) scale(1.02);
+      border:1px solid #38bdf8;
+      box-shadow:0 0 30px #38bdf833;
+    }
+
+    .card h3{
+      margin-bottom:15px;
+      font-size:24px;
+      color:#38bdf8;
+    }
+
+    .card p{
+      color:#cbd5e1;
+      line-height:1.7;
+    }
+
+    .skills{
+      display:flex;
+      flex-wrap:wrap;
+      justify-content:center;
+      gap:20px;
+    }
+
+    .skill{
+      padding:15px 25px;
+      background:#0f172a;
+      border:1px solid rgba(255,255,255,0.08);
+      border-radius:15px;
+      transition:0.3s;
+    }
+
+    .skill:hover{
+      background:#38bdf8;
+      color:black;
+      transform:scale(1.1);
+    }
+
+    footer{
+      padding:40px;
+      text-align:center;
+      border-top:1px solid rgba(255,255,255,0.08);
+      color:#94a3b8;
+    }
+
+    @media(max-width:768px){
+
+      .hero h1{
+        font-size:55px;
+      }
+
+      .hero h3{
+        font-size:22px;
+      }
+
+      nav{
+        flex-direction:column;
+        gap:15px;
+      }
+
+      nav ul{
+        gap:15px;
+      }
+
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <nav>
+    <h2>Salvador</h2>
+
+    <ul>
+      <li><a href="#about">Sobre mí</a></li>
+      <li><a href="#skills">Habilidades</a></li>
+      <li><a href="#projects">Proyectos</a></li>
+      <li><a href="#contact">Contacto</a></li>
+    </ul>
+  </nav>
+
+  <section class="hero">
+
+    <div class="hero-content">
+
+      <h1>Salvador Albarrán</h1>
+
+      <h3>
+        Ingeniería Robótica • Control • Programación
+      </h3>
+
+      <p>
+        Estudiante apasionado por los sistemas de control,
+        automatización, robótica y desarrollo tecnológico.
+        Interesado en crear soluciones modernas mediante
+        programación, simulación y diseño de sistemas inteligentes.
+      </p>
+
+      <div class="buttons">
+        <a href="#projects" class="btn primary">Ver proyectos</a>
+        <a href="#contact" class="btn secondary">Contacto</a>
+      </div>
+
+    </div>
+
+  </section>
+
+  <section id="about">
+
+    <div class="title">
+      <h2>Sobre mí</h2>
+      <p>Perfil profesional</p>
+    </div>
+
+    <div class="card">
+      <p>
+        Tengo experiencia académica en modelado matemático,
+        sistemas de control, PLCs, MATLAB, Simulink,
+        robótica y programación.
+
+        Me interesa el desarrollo de proyectos innovadores
+        relacionados con automatización industrial,
+        inteligencia artificial y tecnologías modernas.
+      </p>
+    </div>
+
+  </section>
+
+  <section id="skills">
+
+    <div class="title">
+      <h2>Habilidades</h2>
+      <p>Tecnologías y herramientas</p>
+    </div>
+
+    <div class="skills">
+      <div class="skill">MATLAB</div>
+      <div class="skill">Simulink</div>
+      <div class="skill">PLC</div>
+      <div class="skill">Arduino</div>
+      <div class="skill">Python</div>
+      <div class="skill">C++</div>
+      <div class="skill">SolidWorks</div>
+      <div class="skill">Control Automático</div>
+      <div class="skill">Robótica</div>
+    </div>
+
+  </section>
+
+  <section id="projects">
+
+    <div class="title">
+      <h2>Proyectos</h2>
+      <p>Trabajos destacados</p>
+    </div>
+
+    <div class="cards">
+
+      <div class="card">
+        <h3>Espacio de Estados</h3>
+        <p>
+          Modelado matemático de sistemas eléctricos,
+          mecánicos e hidráulicos mediante matrices A, B, C y D.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Manipulador RR</h3>
+        <p>
+          Cinemática directa y análisis de movimiento
+          aplicado a sistemas robóticos.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Control Discreto</h3>
+        <p>
+          Simulación y análisis temporal de sistemas discretos
+          usando MATLAB y Simulink.
+        </p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <section id="contact">
+
+    <div class="title">
+      <h2>Contacto</h2>
+      <p>Redes y comunicación</p>
+    </div>
+
+    <div class="cards">
+
+      <div class="card">
+        <h3>Email</h3>
+        <p>salvadorruben434@gmail.com
+      </div>
+
+      <div class="card">
+        <h3>GitHub</h3>
+        <p>github.com/tuusuario</p>
+      </div>
+
+      <div class="card">
+        <h3>LinkedIn</h3>
+        <p>linkedin.com/in/tuperfil</p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <footer>
+    © 2026 Salvador Albarrán — Portfolio Web
+  </footer>
+
+</body>
+</html>
+```
+
